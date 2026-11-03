@@ -100,3 +100,18 @@
     if ( panel ) openAndScroll( panel );
   } );
 } )();
+
+/* Quick reference schedule: shade every other class row within each day
+   (day names are heading rows, so the shading restarts after each one, like the HTML preview) */
+( function () {
+  'use strict';
+  var alt = false;
+  [].forEach.call( document.querySelectorAll( '.full-schedule-table tbody tr' ), function ( tr ) {
+    if ( tr.querySelector( 'th' ) ) {
+      alt = false;
+      return;
+    }
+    tr.classList.toggle( 'alt', alt );
+    alt = ! alt;
+  } );
+} )();

@@ -95,7 +95,10 @@ function asf_recreational_classes_table( $class, $head, $rows, $locked = false )
     }
     $html .= '<tbody>';
     foreach ( $rows as $row ) {
-        $html .= '<tr><td>' . implode( '</td><td>', $row ) . '</td></tr>';
+        // A row given as a plain string (e.g. 'Monday') is a heading row spanning the whole table
+        $html .= is_string( $row )
+            ? '<tr><th scope="colgroup" colspan="' . count( $head ) . '">' . $row . '</th></tr>'
+            : '<tr><td>' . implode( '</td><td>', $row ) . '</td></tr>';
     }
     $html .= '</tbody></table></figure>';
     return asf_recreational_classes_wrap( 'table', $attrs, $html );
