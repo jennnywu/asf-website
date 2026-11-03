@@ -124,7 +124,7 @@ echo asf_home_program_panel( 'program-competitive', 'Competitive', $photos . '8-
     'Our competitive program offers athletes the opportunity to train at a high level and compete provincially and nationally. Advanced programs available for dedicated athletes.', '/competitive-team/' );
 echo asf_home_program_panel( 'program-camps', 'Camps', $photos . '9-home.jpg', 'Summer camp', 'pos-65', 'Camps',
     'Weekly programs designed for kids to have fun, learn new skills, get exercise, and meet new friends. We offer Summer, Winter, and March Break camps.', '/camp/' );
-echo asf_home_program_panel( 'program-birthdays', 'Birthdays', '', '', '', 'Birthday Parties',
+echo asf_home_program_panel( 'program-birthdays', 'Birthdays', $photos . '10-home.jpg', 'Child with face paint giving a thumbs up in a ball pit at a party', '', 'Birthday Parties',
     'Make your child’s birthday unforgettable at ASF! Our gym parties include supervised activities, use of equipment, and a dedicated party space. Book yours today.', '/birthday/' );
 ?></div>
 <!-- /wp:group --></section>
