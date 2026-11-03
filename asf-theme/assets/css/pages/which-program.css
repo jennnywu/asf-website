@@ -119,3 +119,6 @@ p.prog-link a::after{content:"";width:14px;height:14px;flex-shrink:0;background:
 .wp-block-buttons > .wp-block-button.btn-outline{display:inline-block}
 .wp-block-buttons > .wp-block-button.btn-red{display:inline-block}
 .wp-block-buttons > .wp-block-button.btn-white{display:inline-block}
+
+/* Badge drops below the program name when there isn't room beside it */
+.prog-card-title-row{flex-wrap:wrap}

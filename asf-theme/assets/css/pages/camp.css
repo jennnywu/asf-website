@@ -311,3 +311,8 @@ html:not(.camp-tabs-js) .camp-tab-bar > .camp-tab:first-child{color:var(--brick-
 /* Price line: "<strong>$410</strong> + HST" in one paragraph, like the original nested spans */
 .pricing-row p.price{font-size:12px;font-weight:400;color:var(--text-mid)}
 .pricing-row p.price strong{font-size:16px;font-weight:700;color:var(--brick-red)}
+
+/* ── PHONES: pricing cards and the daily schedule stack instead of sitting side by side ── */
+@media(max-width:600px){
+  .camp-what-layout,.camp-info-tables{grid-template-columns:1fr}
+}

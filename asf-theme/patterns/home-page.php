@@ -13,15 +13,9 @@ $photos = get_template_directory_uri() . '/assets/photos/home/';
 $lock   = '"lock":{"move":true,"remove":true}';
 ?>
 <!-- wp:group {"tagName":"section","metadata":{"name":"Slideshow"},<?php echo $lock; ?>,"className":"hero","layout":{"type":"default"}} -->
-<section class="wp-block-group hero"><!-- wp:group {"metadata":{"name":"Slide (two photos)"},"className":"hero-slide hero-slide-duo","layout":{"type":"default"}} -->
-<div class="wp-block-group hero-slide hero-slide-duo"><!-- wp:image {"sizeSlug":"full","className":"duo-img"} -->
-<figure class="wp-block-image size-full duo-img"><img src="<?php echo esc_url( $photos . '1-home.jpg' ); ?>" alt="Gymnasts training at Academy of Sport and Fitness"/></figure>
+<section class="wp-block-group hero"><!-- wp:image {"sizeSlug":"full","metadata":{"name":"Slide"},"className":"hero-slide pos-50"} -->
+<figure class="wp-block-image size-full hero-slide pos-50"><img src="<?php echo esc_url( $photos . '5-home.jpg' ); ?>" alt="Summer camp at ASF"/></figure>
 <!-- /wp:image -->
-
-<!-- wp:image {"sizeSlug":"full","className":"duo-img"} -->
-<figure class="wp-block-image size-full duo-img"><img src="<?php echo esc_url( $photos . '2-home.jpg' ); ?>" alt="Gymnastics class in action at ASF"/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group -->
 
 <!-- wp:image {"sizeSlug":"full","metadata":{"name":"Slide"},"className":"hero-slide pos-40"} -->
 <figure class="wp-block-image size-full hero-slide pos-40"><img src="<?php echo esc_url( $photos . '3-home.jpg' ); ?>" alt="Gymnastics at Academy of Sport and Fitness"/></figure>
@@ -31,9 +25,15 @@ $lock   = '"lock":{"move":true,"remove":true}';
 <figure class="wp-block-image size-full hero-slide pos-65"><img src="<?php echo esc_url( $photos . '4-home.jpg' ); ?>" alt="Competitive gymnastics at ASF"/></figure>
 <!-- /wp:image -->
 
-<!-- wp:image {"sizeSlug":"full","metadata":{"name":"Slide"},"className":"hero-slide pos-50"} -->
-<figure class="wp-block-image size-full hero-slide pos-50"><img src="<?php echo esc_url( $photos . '5-home.jpg' ); ?>" alt="Summer camp at ASF"/></figure>
+<!-- wp:group {"metadata":{"name":"Slide (two photos)"},"className":"hero-slide hero-slide-duo","layout":{"type":"default"}} -->
+<div class="wp-block-group hero-slide hero-slide-duo"><!-- wp:image {"sizeSlug":"full","className":"duo-img"} -->
+<figure class="wp-block-image size-full duo-img"><img src="<?php echo esc_url( $photos . '1-home.jpg' ); ?>" alt="Gymnasts training at Academy of Sport and Fitness"/></figure>
 <!-- /wp:image -->
+
+<!-- wp:image {"sizeSlug":"full","className":"duo-img"} -->
+<figure class="wp-block-image size-full duo-img"><img src="<?php echo esc_url( $photos . '2-home.jpg' ); ?>" alt="Gymnastics class in action at ASF"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"name":"Headline and buttons"},<?php echo $lock; ?>,"className":"hero-content","layout":{"type":"default"}} -->
 <div class="wp-block-group hero-content"><!-- wp:paragraph {"className":"hero-eyebrow"} -->

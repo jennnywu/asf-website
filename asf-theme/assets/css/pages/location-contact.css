@@ -70,3 +70,9 @@ hr.wp-block-separator.section-divider{border:none;border-top:1px solid var(--alm
    WordPress gives button wrappers its own display and margins; restore each style's original ones */
 .wp-block-buttons > .wp-block-button.btn-directions{display:inline-flex;margin-top:24px}
 .wp-block-buttons > .wp-block-button.btn-email{display:inline-block}
+
+/* ── SMALL PHONES: long email address can wrap; tighter closures table so it fits ── */
+@media(max-width:600px){
+  .contact-item-body{overflow-wrap:anywhere}
+  .closures-table th,.closures-table td{padding-left:8px;padding-right:8px}
+}

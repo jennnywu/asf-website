@@ -183,6 +183,10 @@
   .prepare-chevron{display:flex;flex-shrink:0;color:var(--brick-red);opacity:.7;transition:transform .25s}
   .prepare-card.open .prepare-chevron{transform:rotate(180deg)}
 }
+/* ── PHONES: pricing cards and the daily schedule stack instead of sitting side by side ── */
+@media(max-width:600px){
+  .camp-what-layout,.camp-info-tables{grid-template-columns:1fr}
+}
 </style>  <script src="assets/layout.js" defer></script>
 </head>
 <body>

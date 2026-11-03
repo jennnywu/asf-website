@@ -213,3 +213,8 @@ hr.wp-block-separator.section-divider{border:none;border-top:1px solid var(--alm
 .full-schedule-table tbody tr.alt td{background:#FDF8F7}
 .full-schedule-table tbody tr:not(:first-child):has(> th) th{border-top:12px solid #fff}
 .full-schedule-table tbody tr:has(+ tr > th) td{border-bottom:none}
+
+/* ── PHONES: one class card per row (two were only ~150px wide) ── */
+@media(max-width:600px){
+  .class-grid{grid-template-columns:1fr}
+}

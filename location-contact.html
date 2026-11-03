@@ -57,6 +57,11 @@
 @media(max-width:1024px){
   .location-grid{flex-direction:column;gap:24px}
 }
+/* ── SMALL PHONES: long email address can wrap; tighter closures table so it fits ── */
+@media(max-width:600px){
+  .contact-item-body{overflow-wrap:anywhere}
+  .closures-table th,.closures-table td{padding-left:8px;padding-right:8px}
+}
 </style>  <script src="assets/layout.js" defer></script>
 </head>
 <body>
