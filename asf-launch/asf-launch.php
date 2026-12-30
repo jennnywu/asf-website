@@ -3,9 +3,10 @@
 Plugin Name: ASF Website Launch
 Description: Edit the new ASF website privately, then swap it in for the current site with one click. Old pages are kept as private pages, and the launch can be undone. Keep this plugin active after launching: it also redirects the old page addresses.
 Author: Jenny Wu
-Version: 1.0
+Version: 1.1
 Requires at least: 6.5
 Requires PHP: 8.0
+Update URI: false
 Text Domain: asf-launch
 */
 
@@ -25,6 +26,8 @@ function asf_launch_get( $key = null ) {
         'slugs'  => [],   // new page ID => address its layout depends on
         'map'    => [],   // old page ID => where its address should lead after launch
         'backup' => null, // how the site looked right before launch; used by Undo
+        'undone' => 0,    // when the launch was last undone
+        'back'   => [],   // after an undo: new address => old address
     ], (array) get_option( ASF_LAUNCH_OPTION, [] ) );
     return null === $key ? $data : $data[ $key ];
 }
@@ -458,6 +461,23 @@ function asf_launch_begin() {
     kses_remove_filters(); // moving a page must never alter what's in it
 }
 
+/* GoDaddy keeps a copy of every public page and clears it after a change, but only so many times in five
+   minutes. Past that limit visitors would keep getting the previous website. */
+function asf_launch_cache_busy() {
+    if ( empty( $GLOBALS['wpaas_cache_class'] ) || ! defined( '\WPaaS\Cache_V2::MAX_BAN_LIMIT' ) ) {
+        return false; // not on GoDaddy
+    }
+    $v2     = is_callable( [ '\WPaaS\Plugin', 'is_wpaas_v2' ] ) && \WPaaS\Plugin::is_wpaas_v2();
+    $recent = array_filter( (array) get_option( 'wpaas_cache_cnt', [] ), function ( $time ) { return $time > time() - 300; } );
+    return count( $recent ) >= \WPaaS\Cache_V2::MAX_BAN_LIMIT * ( $v2 ? 2 : 1 );
+}
+
+add_action( 'asf_launch_clear_cache', function () {
+    if ( isset( $GLOBALS['wpaas_cache_class'] ) && is_callable( [ $GLOBALS['wpaas_cache_class'], 'do_ban' ] ) ) {
+        $GLOBALS['wpaas_cache_class']->do_ban();
+    }
+} );
+
 function asf_launch_finish() {
     delete_option( 'asf_launch_lock' );
     flush_rewrite_rules();
@@ -480,6 +500,9 @@ add_action( 'admin_post_asf_launch_publish', function () {
     }
     if ( ! $home || 'trash' === $home->post_status ) {
         asf_launch_done( 'The new Home page is in the trash. Restore it first. Nothing was changed.', true );
+    }
+    if ( asf_launch_cache_busy() ) {
+        asf_launch_done( 'A lot was changed in the last few minutes, so GoDaddy can’t refresh the public site just yet. Wait five minutes without saving anything, then publish. Nothing was changed.', true );
     }
     asf_launch_save_map();
     // A page that stays public can't sit at an address one of the new pages needs
@@ -609,7 +632,15 @@ function asf_launch_restore() {
     if ( $backup['archive'] && ! asf_launch_query_pages( [ 'post_parent' => $backup['archive'] ] ) ) {
         wp_trash_post( $backup['archive'] );
     }
-    asf_launch_set( [ 'state' => 'draft', 'backup' => null ] );
+    // Anyone sent to a new address while the site was live gets the matching old page instead
+    $back = [];
+    foreach ( $backup['redirects'] as $old => $to ) {
+        $slug = is_string( $to ) ? strtok( $to, '#' ) : '';
+        if ( $slug && 'home' !== $slug && ( ! isset( $back[ $slug ] ) || substr_count( $old, '/' ) < substr_count( $back[ $slug ], '/' ) ) ) {
+            $back[ $slug ] = $old;
+        }
+    }
+    asf_launch_set( [ 'state' => 'draft', 'backup' => null, 'undone' => time(), 'back' => $back ] );
 }
 
 add_action( 'admin_post_asf_launch_undo', function () {
@@ -622,6 +653,7 @@ add_action( 'admin_post_asf_launch_undo', function () {
         asf_launch_done( 'The old theme has been deleted. Install it again, then click Undo.', true );
     }
     asf_launch_begin();
+    $busy = asf_launch_cache_busy();
     try {
         asf_launch_restore();
     } catch ( Throwable $e ) {
@@ -629,20 +661,34 @@ add_action( 'admin_post_asf_launch_undo', function () {
         asf_launch_done( 'Undo stopped partway. Click it again to continue. Problem: ' . $e->getMessage(), true );
     }
     asf_launch_finish();
-    asf_launch_done( 'The old website is back. Your new pages are private again, with all your edits kept.' );
+    if ( $busy ) {
+        wp_schedule_single_event( time() + 330, 'asf_launch_clear_cache' );
+    }
+    asf_launch_done( 'The old website is back. Your new pages are private again, with all your edits kept.' . ( $busy ? ' GoDaddy is still catching up, so visitors may see the new site for about five more minutes. Please don’t save anything until then.' : '' ) );
 } );
 
 /* ── REDIRECTS (after launch) ── */
 // Old addresses lead to their new page. Temporary (302) for two weeks so Undo stays clean, then permanent (301).
+// GoDaddy lets browsers remember redirects for a month. Without the "v" in each new address, someone who followed
+// /camp/ to /camps/ before a launch (or the other way, before an undo) could be sent back and forth forever.
 add_action( 'template_redirect', function () {
-    if ( 'live' !== asf_launch_get( 'state' ) ) {
+    $live   = 'live' === asf_launch_get( 'state' );
+    $backup = asf_launch_get( 'backup' );
+    if ( ! $live && ( ! asf_launch_get( 'back' ) || asf_launch_previewing() || ! is_404() ) ) {
         return;
     }
-    $backup = asf_launch_get( 'backup' );
     $path   = trim( rawurldecode( (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) ), '/' );
     $base   = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
     if ( $base && 0 === strpos( $path, $base . '/' ) ) {
         $path = substr( $path, strlen( $base ) + 1 );
+    }
+    if ( ! $live ) {
+        $back = asf_launch_get( 'back' );
+        if ( isset( $back[ $path ] ) ) {
+            wp_safe_redirect( add_query_arg( 'v', asf_launch_get( 'undone' ), home_url( user_trailingslashit( $back[ $path ] ) ) ), 302 );
+            exit;
+        }
+        return;
     }
     if ( ! isset( $backup['redirects'][ $path ] ) ) {
         return;
@@ -661,6 +707,7 @@ add_action( 'template_redirect', function () {
         $url .= $tab && $page ? '#' . $tab : '';
     }
     if ( $url ) {
+        $url = add_query_arg( 'v', $backup['time'], $url );
         wp_safe_redirect( $url, time() - $backup['time'] > 14 * DAY_IN_SECONDS ? 301 : 302 );
         exit;
     }
