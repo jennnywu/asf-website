@@ -63,7 +63,7 @@ delete_transient( $notice_key );
       <tr>
         <td><strong><?php echo esc_html( $page->post_title ); ?></strong></td>
         <td><?php echo esc_html( get_the_modified_date( '', $page ) ); ?></td>
-        <td><a class="button" href="<?php echo esc_url( get_edit_post_link( $page->ID ) ); ?>">Edit</a> <a class="button" href="<?php echo esc_url( get_permalink( $page ) ); ?>" target="_blank">View</a></td>
+        <td><a class="button" href="<?php echo esc_url( get_edit_post_link( $page->ID ) ); ?>">Edit</a> <a class="button" href="<?php echo esc_url( (int) asf_launch_get( 'home' ) === $page->ID ? asf_launch_action_url( 'asf_launch_view', [ 'new' => 1 ] ) : get_permalink( $page ) ); ?>" target="_blank">View</a></td>
       </tr>
     <?php endforeach; ?>
     </tbody>
