@@ -23,7 +23,7 @@ function asf_scripts() {
         null
     );
     [ $url, $ver ] = asf_asset( 'assets/css/main.css' );
-    wp_enqueue_style( 'asf-main', $url, [ 'asf-fonts' ], $ver );
+    wp_enqueue_style( 'asf-main', $url, [ 'asf-fonts', 'wp-block-library' ], $ver );
     [ $url, $ver ] = asf_asset( 'assets/js/nav.js' );
     wp_enqueue_script( 'asf-nav', $url, [], $ver, true );
 
@@ -35,6 +35,11 @@ function asf_scripts() {
     }
 }
 add_action( 'wp_enqueue_scripts', 'asf_scripts' );
+
+// Load WordPress's block styles as one file, before the theme's. Loaded separately, they can land after
+// the theme (depending on other plugins) and override it, e.g. the spacing in the schedule tables.
+add_filter( 'should_load_separate_core_block_assets', '__return_false', 100 );
+add_filter( 'should_load_block_assets_on_demand', '__return_false', 100 );
 
 // Block styles and page-specific CSS (assets/css/pages/{slug}.css), on the site and in the page editor
 function asf_block_assets() {

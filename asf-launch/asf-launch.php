@@ -145,27 +145,53 @@ function asf_launch_previewing() {
     return ! empty( $GLOBALS['asf_launch_previewing'] );
 }
 
-add_action( 'setup_theme', function () {
-    if ( wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! is_user_logged_in() ) {
-        return;
+// Should this request show the new theme to this user? (Permission is checked separately, below.)
+function asf_launch_wants_preview( $user_id ) {
+    if ( wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! $user_id ) {
+        return false;
     }
     $action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? $_REQUEST['action'] : '';
     // Setting up needs the new theme's layouts; publishing and undoing must see the real settings
     $wanted = 'asf_launch_setup' === $action
-        || ( 'draft' === asf_launch_get( 'state' ) && get_user_meta( get_current_user_id(), ASF_LAUNCH_META, true ) );
-    if ( ! $wanted || in_array( $action, [ 'asf_launch_publish', 'asf_launch_undo' ], true )
-        || ! current_user_can( 'edit_others_pages' ) || ! wp_get_theme( ASF_LAUNCH_THEME )->exists() ) {
-        return;
+        || ( 'draft' === asf_launch_get( 'state' ) && get_user_meta( $user_id, ASF_LAUNCH_META, true ) );
+    if ( ! $wanted || in_array( $action, [ 'asf_launch_publish', 'asf_launch_undo' ], true ) || ! wp_get_theme( ASF_LAUNCH_THEME )->exists() ) {
+        return false;
     }
     // Site-wide settings screens always work on the current site
     $screen = isset( $GLOBALS['pagenow'] ) ? $GLOBALS['pagenow'] : '';
-    if ( is_admin() && preg_match( '/^(themes|theme-install|theme-editor|site-editor|widgets|plugins|update|update-core|options(-[a-z]+)?)\.php$/', $screen ) ) {
+    return ! ( is_admin() && preg_match( '/^(themes|theme-install|theme-editor|site-editor|widgets|plugins|update|update-core|options(-[a-z]+)?)\.php$/', $screen ) );
+}
+
+function asf_launch_theme_name() {
+    return ASF_LAUNCH_THEME;
+}
+
+/* Step 1, while plugins are still loading: some plugins (CoBlocks) check the theme only once, right as they
+   load, and crash if it changes later. WordPress can't verify the sign-in this early, so the name in the
+   sign-in cookie is only a hint. Step 2 does the real check and cancels the switch if it fails. */
+$asf_launch_hint = ( function () {
+    if ( ! defined( 'LOGGED_IN_COOKIE' ) || empty( $_COOKIE[ LOGGED_IN_COOKIE ] ) || ! is_string( $_COOKIE[ LOGGED_IN_COOKIE ] ) ) {
+        return false;
+    }
+    $user = WP_User::get_data_by( 'login', explode( '|', wp_unslash( $_COOKIE[ LOGGED_IN_COOKIE ] ) )[0] );
+    return $user && asf_launch_wants_preview( (int) $user->ID );
+} )();
+if ( $asf_launch_hint ) {
+    add_filter( 'pre_option_template', 'asf_launch_theme_name' );
+    add_filter( 'pre_option_stylesheet', 'asf_launch_theme_name' );
+}
+
+// Step 2, before anything is shown: only a verified editor keeps the new theme
+add_action( 'plugins_loaded', function () use ( $asf_launch_hint ) {
+    if ( ! $asf_launch_hint ) {
+        return;
+    }
+    if ( ! is_user_logged_in() || ! asf_launch_wants_preview( get_current_user_id() ) || ! current_user_can( 'edit_others_pages' ) ) {
+        remove_filter( 'pre_option_template', 'asf_launch_theme_name' );
+        remove_filter( 'pre_option_stylesheet', 'asf_launch_theme_name' );
         return;
     }
     $GLOBALS['asf_launch_previewing'] = true;
-    $theme = function () { return ASF_LAUNCH_THEME; };
-    add_filter( 'pre_option_template', $theme );
-    add_filter( 'pre_option_stylesheet', $theme );
     add_filter( 'pre_option_show_on_front', function () { return 'page'; } );
     add_filter( 'pre_option_page_on_front', function () { return (int) asf_launch_get( 'home' ); } );
     add_filter( 'pre_option_page_for_posts', '__return_zero' );
@@ -400,7 +426,7 @@ function asf_launch_move_page( $id, $changes ) {
     };
     add_filter( 'wp_insert_post_data', $keep, 30, 2 );
     add_filter( 'wp_insert_attachment_data', $keep, 30, 2 );
-    $result = wp_update_post( [ 'ID' => $id ] + $changes, true );
+    $result = wp_update_post( wp_slash( [ 'ID' => $id ] + $changes ), true );
     remove_filter( 'wp_insert_post_data', $keep, 30 );
     remove_filter( 'wp_insert_attachment_data', $keep, 30 );
     if ( is_wp_error( $result ) ) {
@@ -478,7 +504,8 @@ add_action( 'admin_post_asf_launch_publish', function () {
         $backup['options'][ $option ] = get_option( $option );
     }
     foreach ( $current as $page ) {
-        $backup['pages'][ $page->ID ] = [ 'post_status' => $page->post_status, 'post_parent' => $page->post_parent, 'post_name' => $page->post_name ];
+        // The password too: WordPress removes it when a page becomes private
+        $backup['pages'][ $page->ID ] = [ 'post_status' => $page->post_status, 'post_parent' => $page->post_parent, 'post_name' => $page->post_name, 'post_password' => $page->post_password ];
         if ( 'publish' === $page->post_status ) {
             $backup['redirects'][ get_page_uri( $page ) ] = 'keep' === $map[ $page->ID ] ? $page->ID : $map[ $page->ID ];
         }
