@@ -40,14 +40,14 @@ echo asf_coach_block( $photos . '1-coaching-team.jpg', 'Paula Johnson', 'Owner /
     'Paula is a former elite gymnast who started her career coaching at the prestigious Seneca College Elite Training Center for Olympic hopefuls in gymnastics, figure skating and tennis.',
     'She has produced many Provincial and National Champions as well as athletes who have proudly represented Canada at the Olympic Games, World Championships, Commonwealth Games and Pan Am Games, to name a few.',
 ] );
-echo asf_coach_block( $photos . '2-coaching-team.jpg', 'Yasmin Salem', 'Coaching Development & Assistant Head Coach', [
-    'Yasmin has been coaching at the Academy for 7 years. She did rhythmic and artistic gymnastics growing up which sparked her passion for the sport. She is a full time coach currently studying at Ryerson University. Yasmin brings her knowledge and passion to each child and all our up and coming young coaches.',
+echo asf_coach_block( '', 'Yasmin Salem', 'Coaching Development & Assistant Head Coach', [
+    'Yasmin has been coaching at the Academy for 10 years. She grew up doing both rhythmic and artistic gymnastics, which sparked her lifelong passion for the sport. A full time coach, Yasmin works with our competitive athletes and graduated from Toronto Metropolitan University with an honours degree in criminology. She brings her knowledge and passion to every athlete she works with, and to the up and coming young coaches she helps mentor and develop.',
 ] );
 echo asf_coach_block( $photos . '3-coaching-team.jpg', 'Quinn McKenney', 'Recreational Program Development & Competitive Coach', [
     'Quinn has been coaching at the Academy for 10 years. She is a former competitive gymnast and Provincial Champion and has represented ASF internationally. Quinn has a BSc in Nutrition and Dietetics and a Masters in Public Health from University of Toronto. Her favourite thing about coaching is seeing the athletes she works with gain confidence in both their gymnastics and themselves as people.',
 ] );
-echo asf_coach_block( $photos . '4-coaching-team.jpg', 'Alondra Arango', 'Recreational Supervisor & Pre-competitive Coach', [
-    'Alondra has been coaching for 8 years. She is a former provincial competitive gymnast. Alondra has completed a degree in Children, Childhood and Youth Studies at York University and is currently finishing teacher’s college. She has a caring approach to her coaching and has a soft spot for the youngest ones in the gym. Her passion for gymnastics led her to a career choice in teaching and continued dedication to the sport she loves.',
+echo asf_coach_block( '', 'Carolyn Huynh', 'Role to be confirmed', [
+    'Bio coming soon.',
 ] );
 ?></div>
 <!-- /wp:group -->

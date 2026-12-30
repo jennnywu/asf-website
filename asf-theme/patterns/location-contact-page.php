@@ -13,21 +13,21 @@ $lock = '"lock":{"move":true,"remove":true}';
 
 // Closure & holiday dates: [ date, occasion, notes ]
 $closures = [
-    [ 'Aug 30 – Sep 1, 2025', 'Labour Day Weekend', 'Gym Closed' ],
-    [ 'Oct 13, 2025', 'Thanksgiving (Monday)', 'Gym Closed' ],
-    [ 'Oct 31, 2025', 'Halloween', 'No Classes' ],
-    [ 'December 2025', 'Holiday Recital', 'No regular classes — recital only for participating groups. Contact the gym for the confirmed date.' ],
-    [ 'Dec 19, 2025 – Jan 4, 2026', 'Winter Break', 'No Classes. Winter Camp available (dates TBC)' ],
-    [ 'Dec 25, 2025', 'Christmas Day', 'Gym Closed' ],
-    [ 'Jan 1, 2026', 'New Year’s Day', 'Gym Closed' ],
-    [ 'Jan 24–25, 2026', 'Hosted Competition', 'Gym Closed' ],
-    [ 'Jan 31 – Feb 1, 2026', 'Hosted Competition', 'Gym Closed' ],
-    [ 'Feb 16, 2026', 'Family Day', 'Gym Closed' ],
-    [ 'Mar 3–8, 2026', 'Hosted Competition', 'Gym Closed' ],
-    [ 'Mar 16–22, 2026', 'March Break', 'No Classes. March Break Camp available!' ],
-    [ 'Apr 3, 2026', 'Good Friday', 'Gym Closed' ],
-    [ 'May 18, 2026', 'Victoria Day', 'Gym Closed' ],
-    [ 'Jun 9–10, 2026', 'End of Year Showcase', 'No regular classes' ],
+    [ 'Sep 5–7, 2026', 'Labour Day Weekend', 'Gym Closed' ],
+    [ 'Oct 12, 2026', 'Thanksgiving (Monday)', 'Gym Closed' ],
+    [ 'Oct 31, 2026', 'Halloween (Saturday)', 'No Classes' ],
+    [ 'Dec 9–10, 2026 (TBC)', 'Holiday Recital', 'No regular classes for participating groups' ],
+    [ 'Dec 21, 2026 – Jan 3, 2027', 'Winter Break', 'No Classes. Winter Camp dates TBC' ],
+    [ 'Dec 25, 2026', 'Christmas Day', 'Gym Closed' ],
+    [ 'Jan 1, 2027', 'New Year’s Day', 'Gym Closed' ],
+    [ 'Jan 15–17, 2027', 'Hosted Competition', 'Gym Closed' ],
+    [ 'Feb 15, 2027', 'Family Day', 'Gym Closed' ],
+    [ 'Mar 2027 (dates TBC)', 'Hosted Competition', 'Gym Closed' ],
+    [ 'Mar 15–21, 2027', 'March Break', 'No Classes. March Break Camp available!' ],
+    [ 'Mar 26, 2027', 'Good Friday', 'Gym Closed' ],
+    [ 'Mar 27–28, 2027', 'Easter Weekend', 'Classes TBC' ],
+    [ 'May 24, 2027', 'Victoria Day', 'Gym Closed' ],
+    [ 'Jun 2027 (dates TBC)', 'End of Year Showcase', 'No Classes' ],
 ];
 $rows = '';
 foreach ( $closures as $r ) {
@@ -103,7 +103,7 @@ foreach ( $closures as $r ) {
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Closure &amp; Holiday Dates</h2>
+<h2 class="wp-block-heading">Closure &amp; Holiday Dates 2026–2027</h2>
 <!-- /wp:heading -->
 
 <!-- wp:table {<?php echo $lock; ?>,"className":"closures-table"} -->

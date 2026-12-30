@@ -162,6 +162,6 @@ echo asf_home_testimonial( '“My two daughters joined their recreational classe
 <!-- /wp:paragraph -->
 
 <!-- wp:shortcode -->
-[instagram-feed]
+[instagram-feed feed=1]
 <!-- /wp:shortcode --></section>
 <!-- /wp:group -->

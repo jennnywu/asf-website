@@ -217,4 +217,6 @@ hr.wp-block-separator.section-divider{border:none;border-top:1px solid var(--alm
 /* ── PHONES: one class card per row (two were only ~150px wide) ── */
 @media(max-width:600px){
   .class-grid{grid-template-columns:1fr}
+  .dates-list li{flex-direction:column;gap:2px}
+  .dates-list li strong{min-width:0}
 }

@@ -10,6 +10,7 @@
 .coach-card:last-child{border-bottom:none}
 .coach-photo{border-radius:8px;overflow:hidden;background:var(--almond-silk)}
 .coach-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block}
+.coach-photo-placeholder{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:rgba(0,0,0,.45);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .coach-info{}
 .coach-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--dark-garnet);margin-bottom:6px}
 .coach-title{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brick-red);margin-bottom:20px}

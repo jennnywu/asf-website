@@ -314,5 +314,5 @@ html:not(.camp-tabs-js) .camp-tab-bar > .camp-tab:first-child{color:var(--brick-
 
 /* ── PHONES: pricing cards and the daily schedule stack instead of sitting side by side ── */
 @media(max-width:600px){
-  .camp-what-layout,.camp-info-tables{grid-template-columns:1fr}
+  .camp-what-layout,.camp-info-tables,.prepare-grid{grid-template-columns:1fr}
 }
