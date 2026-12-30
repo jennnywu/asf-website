@@ -22,13 +22,12 @@ function asf_gallery_photo( $src, $alt, $cat ) {
     return $out;
 }
 
-// One grey "photo coming soon" tile. $ratio: 4-3, 3-4 or 1-1. $label (optional) shows with an icon.
-function asf_gallery_placeholder( $cat, $ratio, $label = '' ) {
-    $cls  = 'gallery-item cat-' . $cat . ' gallery-placeholder ph-' . $ratio . ( $label ? ' ph-icon' : '' );
-    $out  = '<!-- wp:group {"metadata":{"name":"Placeholder tile"},"className":"' . $cls . '","layout":{"type":"default"}} -->' . "\n";
-    $out .= '<div class="wp-block-group ' . $cls . '"><!-- wp:paragraph {"className":"placeholder-label"} -->' . "\n";
-    $out .= '<p class="placeholder-label">' . esc_html( $label ) . '</p>' . "\n";
-    $out .= '<!-- /wp:paragraph --></div>' . "\n";
-    $out .= '<!-- /wp:group -->' . "\n\n";
-    return $out;
+// Editor tools for adding photos and choosing their category
+function asf_gallery_editor_script() {
+    if ( 'gallery' !== asf_current_page_slug() ) {
+        return;
+    }
+    [ $url, $ver ] = asf_asset( 'assets/js/gallery-editor.js' );
+    wp_enqueue_script( 'asf-gallery-editor', $url, [ 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-editor', 'wp-element', 'wp-hooks', 'wp-notices', 'wp-plugins' ], $ver, true );
 }
+add_action( 'enqueue_block_editor_assets', 'asf_gallery_editor_script' );

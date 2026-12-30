@@ -2,14 +2,21 @@
    Block markup:
    - Filter buttons: .filter-bar .wp-block-button.filter-btn > a[href="#<category>"] ("#all" shows everything)
    - Items: .gallery-grid .gallery-item with a "cat-<category>" class token.
-     Photos are Image blocks (figure > img); grey placeholder tiles have no img. */
+     A filter button only shows once its category has a photo. */
 (function () {
   'use strict';
 
   var grid = document.querySelector('.gallery-grid');
   if (!grid) return;
 
-  var allItems = Array.prototype.slice.call(grid.querySelectorAll('.gallery-item'));
+  // Every photo in the grid, however it was added; image blocks still waiting for a photo are left out
+  var allItems = Array.prototype.slice.call(grid.querySelectorAll('.gallery-item, .wp-block-image')).filter(function (item) {
+    var img = item.querySelector('img');
+    var ready = !!(img && img.getAttribute('src'));
+    item.classList.add('gallery-item');
+    if (!ready) item.classList.add('hidden');
+    return ready;
+  });
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-bar .filter-btn'));
 
   // Lightbox caption per category (same wording as the original page); unknown categories use the button text
@@ -63,6 +70,7 @@
     var n = f === 'all' ? allItems.length : allItems.filter(function (i) { return categoryOf(i) === f; }).length;
     var a = btn.querySelector('a');
     if (!a) return;
+    if (!n) btn.style.display = 'none';
     var count = document.createElement('span');
     count.className = 'filter-count';
     count.textContent = '(' + n + ')';
@@ -88,7 +96,6 @@
   if (start) start.classList.add('active');
 
   /* ── Lightbox (built here; it lives outside the editable content) ── */
-  var ICON_IMG = '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
   var lightbox = document.createElement('div');
   lightbox.className = 'lightbox';
   lightbox.id = 'lightbox';
@@ -117,17 +124,10 @@
     var item = lbItems[i];
     var img = item.querySelector('img');
     lbContent.innerHTML = '';
-    if (!img || !img.getAttribute('src')) {
-      var ph = document.createElement('div');
-      ph.className = 'lb-placeholder';
-      ph.innerHTML = ICON_IMG + '<span>Photo coming soon</span>';
-      lbContent.appendChild(ph);
-    } else {
-      var big = document.createElement('img');
-      big.src = photoSrc(img);
-      big.alt = img.getAttribute('alt') || '';
-      lbContent.appendChild(big);
-    }
+    var big = document.createElement('img');
+    big.src = photoSrc(img);
+    big.alt = img.getAttribute('alt') || '';
+    lbContent.appendChild(big);
     lbLabel.textContent = labelOf(item);
     lbCounter.textContent = (i + 1) + ' / ' + lbItems.length;
   }

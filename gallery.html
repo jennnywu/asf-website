@@ -31,16 +31,13 @@
 .gallery-item{break-inside:avoid;margin-bottom:14px;border-radius:6px;overflow:hidden;cursor:pointer;position:relative}
 .gallery-item img{width:100%;height:auto;display:block;transition:transform .3s ease}
 .gallery-item:hover img{transform:scale(1.03)}
-.gallery-item .placeholder-box{width:100%;background:var(--almond-silk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(88,20,9,.45);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .2s}
-.gallery-item:hover .placeholder-box{background:#c9b5b2}
 .gallery-item.hidden{display:none}
 
 /* ── LIGHTBOX ── */
 .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:2000;align-items:center;justify-content:center}
 .lightbox.open{display:flex}
 .lb-img-wrap{max-width:88vw;max-height:88vh;display:flex;align-items:center;justify-content:center}
-.lb-img-wrap img,.lb-img-wrap .lb-placeholder{max-width:100%;max-height:88vh;border-radius:4px;display:block}
-.lb-placeholder{width:480px;height:360px;background:rgba(218,201,198,.15);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:rgba(255,255,255,.4);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.lb-img-wrap img{max-width:100%;max-height:88vh;border-radius:4px;display:block}
 .lb-close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;color:#fff;font-size:22px;line-height:1;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
 .lb-close:hover{background:rgba(255,255,255,.25)}
 .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;padding:0}
@@ -97,7 +94,7 @@
     <!-- Gallery Grid -->
     <div class="gallery-grid" id="gallery-grid">
 
-      <!-- FACILITY (real photos) -->
+      <!-- FACILITY -->
       <div class="gallery-item" data-category="facility" data-src="assets/photos/facility/2-facility.jpg" data-label="Facility">
         <img src="assets/photos/facility/2-facility.jpg" alt="ASF gymnasium overview showing floor and equipment">
       </div>
@@ -122,70 +119,6 @@
       <div class="gallery-item" data-category="facility" data-src="assets/photos/facility/1-facility.jpg" data-label="Facility">
         <img src="assets/photos/facility/1-facility.jpg" alt="Entrance and lobby of Academy of Sport and Fitness">
       </div>
-
-      <!-- CAMPS (placeholders) -->
-      <div class="gallery-item" data-category="camps" data-placeholder data-label="Camps">
-        <div class="placeholder-box" style="aspect-ratio:4/3">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          Camps
-        </div>
-      </div>
-      <div class="gallery-item" data-category="camps" data-placeholder data-label="Camps">
-        <div class="placeholder-box" style="aspect-ratio:3/4"></div>
-      </div>
-      <div class="gallery-item" data-category="camps" data-placeholder data-label="Camps">
-        <div class="placeholder-box" style="aspect-ratio:4/3"></div>
-      </div>
-      <div class="gallery-item" data-category="camps" data-placeholder data-label="Camps">
-        <div class="placeholder-box" style="aspect-ratio:1/1"></div>
-      </div>
-      <div class="gallery-item" data-category="camps" data-placeholder data-label="Camps">
-        <div class="placeholder-box" style="aspect-ratio:4/3"></div>
-      </div>
-      <div class="gallery-item" data-category="camps" data-placeholder data-label="Camps">
-        <div class="placeholder-box" style="aspect-ratio:3/4"></div>
-      </div>
-
-      <!-- RECREATIONAL (placeholders) -->
-      <div class="gallery-item" data-category="recreational" data-placeholder data-label="Recreational">
-        <div class="placeholder-box" style="aspect-ratio:4/3">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          Recreational
-        </div>
-      </div>
-      <div class="gallery-item" data-category="recreational" data-placeholder data-label="Recreational">
-        <div class="placeholder-box" style="aspect-ratio:1/1"></div>
-      </div>
-      <div class="gallery-item" data-category="recreational" data-placeholder data-label="Recreational">
-        <div class="placeholder-box" style="aspect-ratio:3/4"></div>
-      </div>
-      <div class="gallery-item" data-category="recreational" data-placeholder data-label="Recreational">
-        <div class="placeholder-box" style="aspect-ratio:4/3"></div>
-      </div>
-      <div class="gallery-item" data-category="recreational" data-placeholder data-label="Recreational">
-        <div class="placeholder-box" style="aspect-ratio:4/3"></div>
-      </div>
-
-      <!-- COMPETITIVE (placeholders) -->
-      <div class="gallery-item" data-category="competitive" data-placeholder data-label="Competitive Team">
-        <div class="placeholder-box" style="aspect-ratio:3/4">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          Competitive
-        </div>
-      </div>
-      <div class="gallery-item" data-category="competitive" data-placeholder data-label="Competitive Team">
-        <div class="placeholder-box" style="aspect-ratio:4/3"></div>
-      </div>
-      <div class="gallery-item" data-category="competitive" data-placeholder data-label="Competitive Team">
-        <div class="placeholder-box" style="aspect-ratio:1/1"></div>
-      </div>
-      <div class="gallery-item" data-category="competitive" data-placeholder data-label="Competitive Team">
-        <div class="placeholder-box" style="aspect-ratio:4/3"></div>
-      </div>
-      <div class="gallery-item" data-category="competitive" data-placeholder data-label="Competitive Team">
-        <div class="placeholder-box" style="aspect-ratio:3/4"></div>
-      </div>
-
     </div>
   </div>
 
@@ -221,6 +154,7 @@ function updateCounts() {
     if (!el) return;
     const n = cat === 'all' ? allItems.length : allItems.filter(i => i.dataset.category === cat).length;
     el.textContent = '(' + n + ')';
+    el.parentElement.style.display = n ? '' : 'none'; // a category shows once it has a photo
   });
 }
 updateCounts();
@@ -251,17 +185,10 @@ function getVisibleItems() {
 function lbRender(i) {
   const item = lbItems[i];
   lbContent.innerHTML = '';
-  if (item.dataset.placeholder !== undefined) {
-    const ph = document.createElement('div');
-    ph.className = 'lb-placeholder';
-    ph.innerHTML = `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Photo coming soon</span>`;
-    lbContent.appendChild(ph);
-  } else {
-    const img = document.createElement('img');
-    img.src = item.dataset.src;
-    img.alt = item.dataset.label || '';
-    lbContent.appendChild(img);
-  }
+  const img = document.createElement('img');
+  img.src = item.dataset.src;
+  img.alt = item.dataset.label || '';
+  lbContent.appendChild(img);
   lbLabel.textContent = item.dataset.label || '';
   lbCounter.textContent = (i + 1) + ' / ' + lbItems.length;
 }

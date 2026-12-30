@@ -160,7 +160,8 @@ delete_transient( $notice_key );
     <li><strong>Text:</strong> click it and type.</li>
     <li><strong>Photo:</strong> click it, then choose Replace in the toolbar.</li>
     <li><strong>Link or button:</strong> click it, then click the link icon.</li>
-    <li><strong>Add a coach, class, camp week or photo:</strong> open List View (the three lines at the top left), pick one that’s already there, then ⋮ → Duplicate, and edit the copy.</li>
+    <li><strong>Add a gallery photo:</strong> open the Gallery page. In the Page sidebar on the right, under Gallery photos, choose a category and click Add photos.</li>
+    <li><strong>Add a coach, class or camp week:</strong> open List View (the three lines at the top left), pick one that’s already there, then ⋮ → Duplicate, and edit the copy.</li>
     <li><strong>Remove one:</strong> pick it in List View, then ⋮ → Delete.</li>
     <li><strong>Undo a mistake:</strong> press Ctrl+Z, or open Revisions in the page’s settings.</li>
     <li>Click <strong>Save</strong> when you’re done.<?php echo 'draft' === $state ? ' It stays private until you publish the new website.' : ' It shows on the website right away.'; ?></li>
