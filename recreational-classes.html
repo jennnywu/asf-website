@@ -159,6 +159,8 @@
 /* ── PHONES: one class card per row (two were only ~150px wide) ── */
 @media(max-width:600px){
   .class-grid{grid-template-columns:1fr}
+  .dates-list li{flex-direction:column;gap:2px}
+  .date-label{min-width:0}
 }
 </style>  <script src="assets/layout.js" defer></script>
 </head>
@@ -593,30 +595,72 @@
 
         <div class="accordion">
           <button class="accordion-header">
-            Gym Closure Dates 2025&ndash;2026
+            Sessional Dates &amp; Holidays 2026&ndash;2027
             <span class="accordion-chevron"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
           </button>
           <div class="accordion-body">
-            <p>The gym is closed and no classes run on the following dates. These days are not counted in session totals.</p>
+            <p>Session start and end dates, holidays and gym closures. Closure days are not counted in session totals. Dates marked TBC will be confirmed.</p>
             <div class="dates-group">
-              <div class="dates-term">Fall 2025</div>
+              <div class="dates-term">September 2026</div>
               <ul class="dates-list">
-                <li><span class="date-label">September 1, 2025</span> Labour Day &mdash; gym closed</li>
-                <li><span class="date-label">October 13, 2025</span> Thanksgiving &mdash; no classes</li>
-                <li><span class="date-label">October 31, 2025</span> Halloween &mdash; no classes</li>
-                <li><span class="date-label">December 19, 2025 &ndash; January 4, 2026</span> Winter Break &mdash; gym closed</li>
+                <li><span class="date-label">September 5–7</span> Labour Day Weekend &mdash; gym closed</li>
+                <li><span class="date-label">September 8</span> Session 1 begins (Tuesday)</li>
+                <li><span class="date-label">September 12</span> Mini 1 (Tot &amp; Adult) begins (Saturday)</li>
               </ul>
-              <div class="dates-term">Winter / Spring 2026</div>
+              <div class="dates-term">October 2026</div>
               <ul class="dates-list">
-                <li><span class="date-label">January 13&ndash;21, 2026</span> Last Session 1 classes (date varies by day of week)</li>
-                <li><span class="date-label">February 2, 2026</span> Session 2 begins</li>
-                <li><span class="date-label">February 16, 2026</span> Family Day &mdash; no classes</li>
-                <li><span class="date-label">March 3&ndash;8, 2026</span> Competition week &mdash; no classes</li>
-                <li><span class="date-label">March 16&ndash;22, 2026</span> March Break &mdash; no classes</li>
-                <li><span class="date-label">April 3, 2026</span> Good Friday &mdash; gym closed</li>
-                <li><span class="date-label">May 18, 2026</span> Victoria Day &mdash; no classes</li>
-                <li><span class="date-label">June 9&ndash;10, 2026</span> End of Year Showcase &mdash; no classes</li>
-                <li><span class="date-label">June 18&ndash;24, 2026</span> Last Session 2 classes (date varies by day of week)</li>
+                <li><span class="date-label">October 12</span> Thanksgiving Monday &mdash; gym closed</li>
+                <li><span class="date-label">October 31</span> Halloween (Saturday) &mdash; no classes</li>
+              </ul>
+              <div class="dates-term">November 2026</div>
+              <ul class="dates-list">
+                <li><span class="date-label">November 8</span> Mini 1 (Tot &amp; Adult) ends (Sunday)</li>
+                <li><span class="date-label">Date TBC</span> Mini 2 (Tot &amp; Adult) begins</li>
+                <li><span class="date-label">All month</span> Open every day unless otherwise noted</li>
+              </ul>
+              <div class="dates-term">December 2026</div>
+              <ul class="dates-list">
+                <li><span class="date-label">December 9–10 (TBC)</span> Holiday Recital &mdash; no regular classes for participating groups</li>
+                <li><span class="date-label">December 19–20 (TBC)</span> Last Session 1 classes before Winter Break</li>
+                <li><span class="date-label">December 21 – January 3</span> Winter Break &mdash; no classes (Winter Camp dates TBC)</li>
+                <li><span class="date-label">December 25</span> Christmas Day &mdash; gym closed</li>
+              </ul>
+              <div class="dates-term">January 2027</div>
+              <ul class="dates-list">
+                <li><span class="date-label">January 1</span> New Year's Day &mdash; gym closed</li>
+                <li><span class="date-label">January 4</span> Session 1 classes resume and office re-opens (Monday)</li>
+                <li><span class="date-label">January 15–17</span> Hosted competition &mdash; gym closed</li>
+                <li><span class="date-label">January 19</span> Last Session 1 class: Tuesday</li>
+                <li><span class="date-label">January 20</span> Last Session 1 class: Wednesday</li>
+                <li><span class="date-label">January 21</span> Last Session 1 class: Thursday</li>
+                <li><span class="date-label">January 23</span> Last Session 1 class: Saturday</li>
+                <li><span class="date-label">January 24</span> Last Session 1 class: Sunday</li>
+                <li><span class="date-label">January 25</span> Last Session 1 class: Monday</li>
+              </ul>
+              <div class="dates-term">February 2027</div>
+              <ul class="dates-list">
+                <li><span class="date-label">Date TBC</span> Session 2 begins</li>
+                <li><span class="date-label">February 15</span> Family Day (Monday) &mdash; gym closed</li>
+              </ul>
+              <div class="dates-term">March 2027</div>
+              <ul class="dates-list">
+                <li><span class="date-label">Dates TBC</span> Hosted competition &mdash; gym closed</li>
+                <li><span class="date-label">March 15–21</span> March Break &mdash; no classes (March Break Camp available!)</li>
+                <li><span class="date-label">March 26</span> Good Friday &mdash; gym closed</li>
+                <li><span class="date-label">March 27–28</span> Easter Weekend &mdash; classes TBC</li>
+              </ul>
+              <div class="dates-term">April 2027</div>
+              <ul class="dates-list">
+                <li><span class="date-label">Date TBC</span> Last day of Mini 3 (Tot &amp; Adult)</li>
+              </ul>
+              <div class="dates-term">May 2027</div>
+              <ul class="dates-list">
+                <li><span class="date-label">May 24</span> Victoria Day (Monday) &mdash; gym closed</li>
+              </ul>
+              <div class="dates-term">June 2027</div>
+              <ul class="dates-list">
+                <li><span class="date-label">Dates TBC</span> End of Year Showcase &mdash; no classes</li>
+                <li><span class="date-label">Dates TBC</span> Last Session 2 classes (date varies by day of week)</li>
               </ul>
             </div>
           </div>
@@ -649,7 +693,7 @@
 
       <div class="summer-intro">
         <strong>July 6 &ndash; September 3, 2026 &middot; 9 weeks</strong><br>
-        Summer afternoon classes run on weekday evenings. Join at any point during the summer &mdash; fees are pro-rated for the remaining classes. The gym is closed the Labour Day weekend (August 30 &ndash; September 1, 2026).
+        Summer afternoon classes run on weekday evenings. Join at any point during the summer &mdash; fees are pro-rated for the remaining classes. The gym is closed the Labour Day weekend (September 5&ndash;7, 2026).
       </div>
 
       <div class="info-note">
@@ -759,8 +803,8 @@
           </button>
           <div class="accordion-body">
             <ul class="dates-list">
-              <li><span class="date-label">August 30 &ndash; September 1, 2026</span> Labour Day Weekend &mdash; gym closed</li>
               <li><span class="date-label">September 3, 2026</span> Last class of the summer</li>
+              <li><span class="date-label">September 5&ndash;7, 2026</span> Labour Day Weekend &mdash; gym closed</li>
             </ul>
           </div>
         </div>
