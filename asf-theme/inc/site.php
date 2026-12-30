@@ -112,6 +112,9 @@ function asf_is_external( $url ) {
     return $host && $host !== wp_parse_url( home_url(), PHP_URL_HOST );
 }
 
+// Added to a menu's name when that name is already taken; left out of the footer headings
+const ASF_MENU_SUFFIX = ' (new website)';
+
 // On theme activation, create any menu that isn't set up yet so the client can edit it straight away
 function asf_create_default_menus() {
     $locations = get_theme_mod( 'nav_menu_locations', [] );
@@ -119,14 +122,13 @@ function asf_create_default_menus() {
         if ( ! empty( $locations[ $location ] ) ) {
             continue;
         }
-        $existing = wp_get_nav_menu_object( $menu[0] );
-        $menu_id  = $existing ? $existing->term_id : wp_create_nav_menu( $menu[0] );
+        // Never reuse a menu that's already on the site: it may belong to the previous theme
+        $taken   = wp_get_nav_menu_object( $menu[0] );
+        $menu_id = wp_create_nav_menu( $menu[0] . ( $taken ? ASF_MENU_SUFFIX : '' ) );
         if ( is_wp_error( $menu_id ) ) {
             continue;
         }
-        if ( ! $existing ) {
-            asf_add_menu_items( $menu_id, $menu[1], 0 );
-        }
+        asf_add_menu_items( $menu_id, $menu[1], 0 );
         $locations[ $location ] = $menu_id;
     }
     set_theme_mod( 'nav_menu_locations', $locations );
@@ -221,5 +223,6 @@ function asf_default_menu_html( $items, $sidebar, $depth = 0 ) {
 // Footer column heading = the menu's name (rename the menu in Appearance → Menus to change it)
 function asf_menu_heading( $location ) {
     $name = has_nav_menu( $location ) ? wp_get_nav_menu_name( $location ) : '';
+    $name = str_replace( ASF_MENU_SUFFIX, '', (string) $name );
     return $name ? $name : asf_default_menus()[ $location ][0];
 }
