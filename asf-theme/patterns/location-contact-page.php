@@ -25,7 +25,7 @@ $closures = [
     [ 'Mar 2027 (dates TBC)', 'Hosted Competition', 'Gym Closed' ],
     [ 'Mar 15–21, 2027', 'March Break', 'No Classes. March Break Camp available!' ],
     [ 'Mar 26, 2027', 'Good Friday', 'Gym Closed' ],
-    [ 'Mar 27–28, 2027', 'Easter Weekend', 'Classes TBC' ],
+    [ 'Dates TBC', 'Easter Weekend', 'Classes TBC' ],
     [ 'May 24, 2027', 'Victoria Day', 'Gym Closed' ],
     [ 'Jun 2027 (dates TBC)', 'End of Year Showcase', 'No Classes' ],
 ];

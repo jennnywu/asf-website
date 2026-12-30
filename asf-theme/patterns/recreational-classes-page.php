@@ -268,11 +268,11 @@ $regular = $join( [
                     $date( 'Dates TBC', 'Hosted competition — gym closed' ),
                     $date( 'March 15–21', 'March Break — no classes (March Break Camp available!)' ),
                     $date( 'March 26', 'Good Friday — gym closed' ),
-                    $date( 'March 27–28', 'Easter Weekend — classes TBC' ),
+                    $date( 'Dates TBC', 'Easter Weekend — classes TBC' ),
                 ], 'dates-list' ),
                 $p( 'April 2027', 'dates-term' ),
                 $ul( [
-                    $date( 'Date TBC', 'Last day of Mini 3 (Tot &amp; Adult)' ),
+                    $date( 'Date TBC', 'Last day of Mini 3' ),
                 ], 'dates-list' ),
                 $p( 'May 2027', 'dates-term' ),
                 $ul( [
@@ -281,7 +281,8 @@ $regular = $join( [
                 $p( 'June 2027', 'dates-term' ),
                 $ul( [
                     $date( 'Dates TBC', 'End of Year Showcase — no classes' ),
-                    $date( 'Dates TBC', 'Last Session 2 classes (date varies by day of week)' ),
+                    $date( 'Date TBC', 'Last Session 2 class: Monday' ),
+                    $date( 'Date TBC', 'Last Session 2 class: Tuesday' ),
                 ], 'dates-list' ),
             ] ), [ 'name' => 'Closure dates' ] ),
         ] ) ),
